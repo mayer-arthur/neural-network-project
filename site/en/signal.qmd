@@ -1,0 +1,19 @@
+---
+lang: en
+pagetitle: "The signal"
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#f7f6ef">
+        <link rel="icon" href="../assets/atlas.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="../assets/css/atlas.css">
+        <script defer src="../assets/js/interface.js"></script>
+        <script defer src="../assets/js/explorer.js"></script>
+---
+
+```{=html}
+<div id="atlas-header" data-page="signal"></div>
+<div class="shell inner"><div class="page-head"><p class="overline"><i></i> SIGNAL · ECG 00001</p><h1>One beat, <em>different angles.</em></h1><p class="deck">Choose two leads and a time window. Both traces come from the same ten-second recording.</p></div><div data-widget="signal"></div><section class="notes"><h2>Reading the trace</h2><div><p>The horizontal axis shows time in seconds. Amplitude is measured in millivolts. Both leads share the same scale: a peak can change height or direction with the orientation of the measurement.</p><p>This example comes from training fold 3. Each lead contains 1,000 points sampled at 100 Hz.</p></div></section></div>
+<div id="atlas-footer"></div>
+```

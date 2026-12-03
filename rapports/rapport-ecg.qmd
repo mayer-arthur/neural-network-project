@@ -14,9 +14,9 @@ execute:
 ---
 
 ```{r}
-fin <- read.csv("resultats/test_final/scores_finaux.csv")
-ic <- read.csv("resultats/test_final/contrastes_HYP.csv")
-courbe <- read.csv("resultats/courbe_apprentissage.csv")
+fin <- read.csv("../resultats/test_final/scores_finaux.csv")
+ic <- read.csv("../resultats/test_final/contrastes_HYP.csv")
+courbe <- read.csv("../resultats/courbe_apprentissage.csv")
 classes <- c("NORM", "MI", "STTC", "CD", "HYP")
 stopifnot(identical(fin$classe, classes), length(unique(fin$patients)) == 1L,
           identical(ic$comparaison, c("CNN 12 - CNN II", "CNN 12 - ridge 12")),
@@ -50,7 +50,7 @@ La **précision moyenne** (*average precision*, AP) mesure à quel point les ECG
 
 Avec 500 patients, la ridge à douze dérivations classe mieux les ECG annotés pour l’hypertrophie que le réseau (`r fmt(val$ridge_12[1])` contre `r fmt(val$cnn_12[1])`). À 8 000 patients, le réseau atteint `r fmt(val$cnn_12[3])` et la ridge `r fmt(val$ridge_12[3])`. Les 1 667 patients évalués sont identiques aux trois étapes. À nombre d’époques fixe, l’augmentation de la cohorte accroît aussi le nombre de mises à jour des poids.
 
-![Précision moyenne des modèles à douze dérivations sur les mêmes patients de validation. Le panneau de gauche concerne l’hypertrophie, celui de droite la moyenne des cinq catégories.](resultats/courbe_apprentissage.png){fig-alt="Pour l’hypertrophie, la précision moyenne du réseau augmente de 0,215 à 0,581 et celle de la ridge de 0,505 à 0,567."}
+![Précision moyenne des modèles à douze dérivations sur les mêmes patients de validation. Le panneau de gauche concerne l’hypertrophie, celui de droite la moyenne des cinq catégories.](../resultats/courbe_apprentissage.png){fig-alt="Pour l’hypertrophie, la précision moyenne du réseau augmente de 0,215 à 0,581 et celle de la ridge de 0,505 à 0,567."}
 
 ## Résultats sur le pli de test
 
@@ -73,7 +73,7 @@ knitr::kable(tab, row.names = FALSE, align = c("l", rep("r", 5)),
 
 **Apport du modèle.** À douze dérivations, l’écart entre le réseau et la ridge est de **`r fmt(ic$difference_AP[2])`** (IC à 95 % de `r fmt(ic$bas_95[2])` à `r fmt(ic$haut_95[2])`). Les données restent compatibles avec un léger avantage de la ridge comme avec un avantage du réseau.
 
-![Différences de précision moyenne pour l’hypertrophie. Chaque segment représente un intervalle bootstrap apparié à 95 %.](resultats/test_final/hypertrophie_test_final.png){fig-alt="L’intervalle du gain des douze dérivations est entièrement positif. Celui de la différence entre réseau et ridge à douze dérivations traverse zéro."}
+![Différences de précision moyenne pour l’hypertrophie. Chaque segment représente un intervalle bootstrap apparié à 95 %.](../resultats/test_final/hypertrophie_test_final.png){fig-alt="L’intervalle du gain des douze dérivations est entièrement positif. Celui de la différence entre réseau et ridge à douze dérivations traverse zéro."}
 
 Les intervalles sont calculés sur 2 000 rééchantillonnages de patients avec remise. À chaque tirage, les quatre configurations sont comparées sur les mêmes personnes. Ces intervalles ponctuels décrivent l’incertitude liée aux patients du test, pour les modèles entraînés.
 
@@ -81,4 +81,4 @@ Les intervalles sont calculés sur 2 000 rééchantillonnages de patients avec
 
 Le résultat le plus solide pour l’hypertrophie concerne l’information apportée par les dérivations supplémentaires. Le modèle ridge exploite lui aussi cette information avec des mesures simples. L’étude évalue le classement par rapport aux annotations de PTB-XL. Elle laisse ouvertes la calibration des probabilités, la performance à un seuil clinique donné et la généralisation à une autre population.
 
-Le rendu Quarto lit les tableaux et les figures enregistrés par les scripts R. Le dépôt contient le protocole fixé avant le test (`protocole-test-final.md`), le calcul des contrastes (`scripts/resumer_test_final.R`) et les fichiers agrégés dans `resultats/test_final/`. Depuis la racine du dépôt, la commande `quarto render rapport-ecg.qmd` régénère ce document.
+Le rendu Quarto lit les tableaux et les figures enregistrés par les scripts R. Le dépôt contient le protocole fixé avant le test (`protocole-test-final.md`), le calcul des contrastes (`scripts/resumer_test_final.R`) et les fichiers agrégés dans `resultats/test_final/`. Depuis la racine du dépôt, la commande `quarto render rapports/rapport-ecg.qmd` régénère ce document.

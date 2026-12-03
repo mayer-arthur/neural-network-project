@@ -1,0 +1,21 @@
+---
+lang: en
+pagetitle: "The results"
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#f7f6ef">
+        <link rel="icon" href="../assets/atlas.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="../assets/css/atlas.css">
+        <script defer src="../assets/js/interface.js"></script>
+        <script defer src="../assets/js/explorer.js"></script>
+---
+
+```{=html}
+<div id="atlas-header" data-page="results"></div>
+<div class="shell inner"><div class="page-head"><p class="overline"><i></i> EVALUATION · TEST FOLD 10</p><h1>What eleven <em>extra leads add.</em></h1><p class="deck">The protocol was fixed before testing on 1,877 patients. Explore each model’s average precision, one category at a time.</p></div><div data-widget="results"></div><section class="notes"><h2>Where is the gain?</h2><div><p>For hypertrophy, using twelve leads increases the network’s AP by 0.261 (95% CI: 0.209 to 0.311). With twelve leads, its advantage over ridge is 0.021 (−0.024 to 0.063). The second interval includes zero.</p><p>Intervals use 2,000 paired bootstrap samples of test patients. Network scores average the AP values from three initialisations. Performance in other populations remains an open question.</p></div></section>
+<section class="learning"><h2>Training sample size</h2><p>Compare the two twelve-lead models on the same 1,667 validation patients.</p><div data-widget="learning"></div></section>
+<section class="notes"><h2>Reading the metric</h2><div><p>Average precision (AP) measures how highly annotated cases rank across different recall levels. AP also depends on the prevalence of each label. The macro average gives equal weight to all five categories.</p><p>Ridge uses eleven features per lead and five internal folds to select its penalty. One eligible ECG per patient is evaluated. No fold 10 patient was used to train or select the models.</p></div></section></div>
+<div id="atlas-footer"></div>
+```

@@ -2,6 +2,27 @@
 
 Expérience en biostatistique sur le jeu PTB-XL v1.0.3. La question est de comparer cinq catégories diagnostiques à partir de la dérivation II seule ou des douze dérivations d’un ECG. Ce dépôt prépare la lecture des signaux et l’environnement de calcul.
 
+## Site interactif bilingue
+
+[Ouvrir Atlas ECG en français](https://mayer-arthur.github.io/neural-network-project/) · [Open Atlas ECG in English](https://mayer-arthur.github.io/neural-network-project/en/)
+
+Le bouton FR/EN conserve la page en cours. L’explorateur de signal affiche un extrait réel d’entraînement sous douze dérivations. La carte du réseau décrit les opérations des deux configurations testées. Les graphiques de résultats lisent les scores agrégés du projet.
+
+| Dossier | Contenu |
+| --- | --- |
+| `R/` | Fonctions de lecture des ECG, cohortes et métriques |
+| `scripts/` | Préparation, entraînement, évaluation et export des données du site |
+| `resultats/` | Tableaux et figures de validation et de test |
+| `rapports/` | [Rapport Quarto](rapports/rapport-ecg.qmd), [HTML autonome](rapports/rapport-ecg.html) et [protocole du test final](rapports/protocole-test-final.md) |
+| `site/` | Configuration Quarto et [accueil français](site/index.qmd) |
+| `site/fr/` et `site/en/` | Pages du signal, du réseau et des résultats dans chaque langue ; l’accueil anglais se trouve dans `en/index.qmd` |
+| `site/assets/` | Feuille de style, composants JavaScript, icône et polices avec licences |
+| `site/donnees/` | Données de présentation exportées par R pour les visualisations |
+| `site/_site/` | Rendu HTML généré localement ; la branche `gh-pages` sert ce contenu |
+
+Depuis la racine du dépôt, `quarto render site` construit le site avec les données versionnées. Pour actualiser ces données après une nouvelle analyse, lancer d’abord `Rscript scripts/exporter_site.R`. Pour régénérer le rapport autonome, utiliser `quarto render rapports/rapport-ecg.qmd`.
+
+
 ## Environnement vérifié
 
 R 4.4.3, torch 0.17.0 (CUDA 12.8), glmnet 4.1-10, languageserver 0.3.17 et Quarto 1.5.57. La RTX 3070 de 8 Gio est activée par le fichier local `.Renviron`. Les données et les réglages propres à ce PC restent en dehors du suivi Git.

@@ -1,0 +1,28 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - fr/signal.qmd
+    - fr/reseau.qmd
+    - fr/resultats.qmd
+    - en/index.qmd
+    - en/signal.qmd
+    - en/network.qmd
+    - en/results.qmd
+  resources:
+    - assets/
+    - donnees/
+
+website:
+  title: "Atlas ECG"
+  search: false
+
+format:
+  html:
+    theme: none
+    toc: false
+    anchor-sections: false
+    section-divs: false
+    page-layout: full
+    html-math-method: plain

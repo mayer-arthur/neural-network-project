@@ -1,0 +1,19 @@
+---
+lang: fr
+pagetitle: "Le réseau"
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#f7f6ef">
+        <link rel="icon" href="../assets/atlas.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="../assets/css/atlas.css">
+        <script defer src="../assets/js/interface.js"></script>
+        <script defer src="../assets/js/explorer.js"></script>
+---
+
+```{=html}
+<div id="atlas-header" data-page="network"></div>
+<div class="shell inner"><div class="page-head"><p class="overline"><i></i> ARCHITECTURE · CNN 1D</p><h1>À travers <em>le réseau.</em></h1><p class="deck">Sélectionnez une couche pour voir ce qu’elle reçoit, ce qu’elle transforme et ce qu’elle transmet à la suivante.</p></div><div data-widget="network"></div><section class="notes"><h2>Comment il apprend</h2><div><p>Le réseau parcourt le signal avec de petits filtres temporels. Pendant douze époques, Adam ajuste les poids pour réduire l’erreur sur les cinq annotations. La standardisation est estimée sur les patients d’entraînement.</p><p>Un ECG peut porter plusieurs annotations. La sortie contient cinq scores bruts ; la fonction sigmoïde convertit chacun en une valeur entre zéro et un. Les modèles sont évalués sur le classement des scores.</p></div></section></div>
+<div id="atlas-footer"></div>
+```

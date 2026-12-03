@@ -1,0 +1,21 @@
+---
+lang: fr
+pagetitle: "Les résultats"
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#f7f6ef">
+        <link rel="icon" href="../assets/atlas.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="../assets/css/atlas.css">
+        <script defer src="../assets/js/interface.js"></script>
+        <script defer src="../assets/js/explorer.js"></script>
+---
+
+```{=html}
+<div id="atlas-header" data-page="results"></div>
+<div class="shell inner"><div class="page-head"><p class="overline"><i></i> ÉVALUATION · PLI DE TEST 10</p><h1>Ce que changent <em>onze dérivations.</em></h1><p class="deck">Le protocole a été fixé avant le test sur 1 877 patients. Explorez la précision moyenne de chaque modèle, catégorie par catégorie.</p></div><div data-widget="results"></div><section class="notes"><h2>Où se situe le gain ?</h2><div><p>Pour l’hypertrophie, le réseau gagne 0,261 point d’AP avec douze dérivations (IC à 95 % : 0,209 à 0,311). À douze dérivations, son avance sur la ridge est de 0,021 (−0,024 à 0,063). L’intervalle de cette deuxième comparaison inclut zéro.</p><p>Les intervalles proviennent de 2 000 rééchantillonnages appariés des patients de test. Les valeurs du réseau moyennent les AP de trois initialisations. La performance sur une autre population reste à étudier.</p></div></section>
+<section class="learning"><h2>La taille de l’entraînement</h2><p>Comparez les deux modèles à douze dérivations sur les mêmes 1 667 patients de validation.</p><div data-widget="learning"></div></section>
+<section class="notes"><h2>Lire la métrique</h2><div><p>La précision moyenne (AP) mesure à quel point les cas annotés remontent dans le classement, en considérant plusieurs niveaux de rappel. L’AP dépend aussi de la fréquence de chaque annotation. La moyenne macro donne le même poids aux cinq catégories.</p><p>La ridge utilise onze caractéristiques par dérivation et cinq plis internes pour choisir sa pénalisation. Un seul ECG admissible par patient est évalué. Aucun patient du pli 10 n’a servi à entraîner ou à choisir les modèles.</p></div></section></div>
+<div id="atlas-footer"></div>
+```

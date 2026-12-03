@@ -1,0 +1,19 @@
+---
+lang: en
+pagetitle: "The network"
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#f7f6ef">
+        <link rel="icon" href="../assets/atlas.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="../assets/css/atlas.css">
+        <script defer src="../assets/js/interface.js"></script>
+        <script defer src="../assets/js/explorer.js"></script>
+---
+
+```{=html}
+<div id="atlas-header" data-page="network"></div>
+<div class="shell inner"><div class="page-head"><p class="overline"><i></i> ARCHITECTURE · 1D CNN</p><h1>Inside <em>the network.</em></h1><p class="deck">Select a layer to see what it receives, what it transforms and what it passes to the next layer.</p></div><div data-widget="network"></div><section class="notes"><h2>How it learns</h2><div><p>The network scans the signal with small temporal filters. Over twelve epochs, Adam adjusts the weights to reduce the error across five labels. Standardisation is estimated from the training patients.</p><p>An ECG can carry several labels. The output contains five raw scores; a sigmoid converts each into a value between zero and one. The models are evaluated on how they rank the scores.</p></div></section></div>
+<div id="atlas-footer"></div>
+```

@@ -1,0 +1,19 @@
+---
+lang: fr
+pagetitle: "Le signal"
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#f7f6ef">
+        <link rel="icon" href="../assets/atlas.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="../assets/css/atlas.css">
+        <script defer src="../assets/js/interface.js"></script>
+        <script defer src="../assets/js/explorer.js"></script>
+---
+
+```{=html}
+<div id="atlas-header" data-page="signal"></div>
+<div class="shell inner"><div class="page-head"><p class="overline"><i></i> SIGNAL · ECG 00001</p><h1>Un battement, <em>plusieurs angles.</em></h1><p class="deck">Choisissez deux dérivations et une fenêtre de temps. Les deux courbes proviennent du même enregistrement de dix secondes.</p></div><div data-widget="signal"></div><section class="notes"><h2>Lire le tracé</h2><div><p>L’axe horizontal indique le temps en secondes. L’amplitude est exprimée en millivolts. Les deux dérivations partagent la même échelle : un pic peut changer de hauteur ou de sens selon l’orientation de la mesure.</p><p>Cet exemple vient du pli d’entraînement 3. Chaque dérivation contient 1 000 points, échantillonnés à 100 Hz.</p></div></section></div>
+<div id="atlas-footer"></div>
+```
