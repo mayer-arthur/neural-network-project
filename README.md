@@ -38,8 +38,25 @@ Le premier script installe les paquets manquants et le moteur CPU. Pour reprodui
 
 Les données résident par défaut dans `%LOCALAPPDATA%/neural-network-project/ptb-xl-1.0.3`. La variable `PTBXL_DIR` permet de choisir un autre dossier. Le script conserve l’archive officielle, extrait les signaux à 100 Hz, les métadonnées et la licence, puis vérifie les fichiers extraits avec les empreintes SHA-256 de PhysioNet.
 
-## Protocole prévu
+## Reproduire la courbe d’apprentissage
 
-Utiliser les plis 1 à 8 pour l’entraînement, le pli 9 pour la validation et réserver le pli 10 à l’évaluation finale. L’installation vérifie que chaque patient appartient à un seul pli. La comparaison des modèles commencera lors de la prochaine séance.
+Les cohortes de 500, 2 000 et 8 000 patients sont emboîtées. Chaque patient fournit un ECG annoté. Les deux modèles utilisent les plis 1 à 8 pour l’entraînement et les mêmes 1 667 patients du pli 9 pour la validation, après exclusion des 250 patients du premier pilote. Le pli 10 est réservé au test final.
+
+Pour chaque taille, les deux réseaux (dérivation II ou douze dérivations) suivent douze époques avec trois initialisations. La pénalisation de chaque régression ridge est choisie par validation croisée interne à cinq plis. La comparaison repose sur la précision moyenne par catégorie.
+
+Depuis PowerShell, à la racine du projet :
+
+```powershell
+$rscript = 'C:/Program Files/R/R-4.4.3/bin/Rscript.exe'
+foreach ($n in 500, 2000, 8000) {
+    & $rscript scripts/comparer_derivations.R --replication "--patients=$n"
+    if ($LASTEXITCODE -ne 0) { throw "Échec de l’entraînement du réseau" }
+    & $rscript scripts/comparer_logistique.R "--patients=$n"
+    if ($LASTEXITCODE -ne 0) { throw "Échec de la régression ridge" }
+}
+& $rscript scripts/resumer_courbe.R
+```
+
+Les [scores par catégorie](resultats/courbe_apprentissage.csv) et la [courbe à douze dérivations](resultats/courbe_apprentissage.png) rassemblent les trois tailles.
 
 Source : [Wagner et coll., PTB-XL v1.0.3, PhysioNet](https://doi.org/10.13026/kfzx-aw45).

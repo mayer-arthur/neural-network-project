@@ -4,7 +4,7 @@ dossier_ptbxl <- function() {
 }
 
 lire_ecg <- function(chemin_lr, dossier = dossier_ptbxl()) {
-  # Format WFDB utilisé par PTB-XL v1.0.3, signaux à 100 Hz.
+  # WFDB, PTB-XL v1.0.3, 100 Hz.
   base <- file.path(dossier, chemin_lr)
   header <- readLines(paste0(base, ".hea"), warn = FALSE)
   champs <- strsplit(trimws(header), "[[:space:]]+")
