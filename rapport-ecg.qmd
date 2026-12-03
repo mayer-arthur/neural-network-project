@@ -1,0 +1,84 @@
+---
+title: "Une ou douze dérivations pour lire un ECG ?"
+subtitle: "Comparaison d’un réseau convolutif et d’une régression ridge sur PTB-XL"
+lang: fr
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-title: "Dans ce rapport"
+    theme: cosmo
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+fin <- read.csv("resultats/test_final/scores_finaux.csv")
+ic <- read.csv("resultats/test_final/contrastes_HYP.csv")
+courbe <- read.csv("resultats/courbe_apprentissage.csv")
+classes <- c("NORM", "MI", "STTC", "CD", "HYP")
+stopifnot(identical(fin$classe, classes), length(unique(fin$patients)) == 1L,
+          identical(ic$comparaison, c("CNN 12 - CNN II", "CNN 12 - ridge 12")),
+          all(ic$bas_95 <= ic$difference_AP & ic$difference_AP <= ic$haut_95))
+hyp <- fin[fin$classe == "HYP", ]
+val <- courbe[courbe$classe == "HYP", ]
+stopifnot(identical(val$patients_entrainement, c(500L, 2000L, 8000L)))
+fmt <- function(x) formatC(x, format = "f", digits = 3, decimal.mark = ",")
+entier <- function(x) format(x, big.mark = " ", scientific = FALSE)
+```
+
+**Sur les `r entier(hyp$patients)` patients du test final, le réseau classe mieux les ECG annotés pour l’hypertrophie lorsqu’il reçoit les douze dérivations.** Sa précision moyenne passe de `r fmt(hyp$cnn_II)` avec la dérivation II à `r fmt(hyp$cnn_12)` avec les douze. À douze dérivations, la régression ridge atteint elle aussi `r fmt(hyp$ridge_12)`. L’écart entre les deux modèles reste incertain.
+
+## Question et méthode
+
+Chaque dérivation capte l’activité électrique du cœur sous un angle différent. L’expérience mesure l’information supplémentaire apportée par les onze autres dérivations lorsque le modèle dispose déjà de la dérivation II. Pour séparer l’apport des signaux du choix du modèle, chaque ECG est présenté sous les deux configurations à un réseau convolutif et à une régression logistique ridge.
+
+PTB-XL v1.0.3 contient 21 799 ECG de dix secondes provenant de 18 869 patients. À 100 Hz, chaque dérivation fournit 1 000 mesures. Un ECG peut porter plusieurs annotations. L’analyse retient les ECG annotés pour au moins une des cinq catégories diagnostiques et utilise un ECG par patient dans chaque cohorte. [Wagner et coll., PTB-XL v1.0.3, PhysioNet](https://doi.org/10.13026/kfzx-aw45)
+
+| Étape | Patients et utilisation |
+|---|---|
+| Entraînement | Trois cohortes emboîtées de 500, 2 000 et 8 000 patients, tirées des plis 1 à 8. |
+| Validation | Après un pilote sur 250 patients du pli 9, les trois tailles sont comparées sur les mêmes 1 667 autres patients de ce pli. |
+| Test final | Le protocole fixe la taille à 8 000 avant l’évaluation sur le pli 10. Aucun patient de test ne figure dans l’entraînement ou la validation. |
+
+Le réseau apprend directement sur les signaux standardisés à partir des données d’entraînement. Ses deux couches de convolution repèrent des motifs temporels. Il est entraîné pendant douze époques avec trois initialisations. Pour la ridge, chaque dérivation est résumée par onze mesures d’amplitude, de variation et de puissance spectrale. Une régression est ajustée par catégorie, avec une pénalisation choisie par validation croisée à cinq plis dans les données d’entraînement.
+
+La **précision moyenne** (*average precision*, AP) mesure à quel point les ECG porteurs de l’annotation sont classés en tête. Elle tient compte de la précision aux différents niveaux de rappel. Comme elle dépend de la fréquence de l’annotation, les comparaisons portent sur les mêmes patients pour chaque catégorie. La **moyenne macro** accorde le même poids aux cinq catégories. Pour le réseau, chaque AP rapportée est la moyenne des AP des trois initialisations.
+
+## Ce que change la taille d’entraînement
+
+Avec 500 patients, la ridge à douze dérivations classe mieux les ECG annotés pour l’hypertrophie que le réseau (`r fmt(val$ridge_12[1])` contre `r fmt(val$cnn_12[1])`). À 8 000 patients, le réseau atteint `r fmt(val$cnn_12[3])` et la ridge `r fmt(val$ridge_12[3])`. Les 1 667 patients évalués sont identiques aux trois étapes. À nombre d’époques fixe, l’augmentation de la cohorte accroît aussi le nombre de mises à jour des poids.
+
+![Précision moyenne des modèles à douze dérivations sur les mêmes patients de validation. Le panneau de gauche concerne l’hypertrophie, celui de droite la moyenne des cinq catégories.](resultats/courbe_apprentissage.png){fig-alt="Pour l’hypertrophie, la précision moyenne du réseau augmente de 0,215 à 0,581 et celle de la ridge de 0,505 à 0,567."}
+
+## Résultats sur le pli de test
+
+Le test comprend **`r entier(hyp$patients)` patients**, dont **`r hyp$positifs`** avec une annotation d’hypertrophie. Chaque colonne du tableau utilise exactement les mêmes ECG. Un patient peut compter dans plusieurs catégories.
+
+```{r}
+noms <- c("ECG normal", "Infarctus du myocarde", "Altérations ST/T",
+          "Troubles de conduction", "Hypertrophie")
+modeles <- c("cnn_II", "cnn_12", "ridge_II", "ridge_12")
+tab <- rbind(as.matrix(fin[modeles]), colMeans(fin[modeles]))
+tab <- data.frame(c(noms, "Moyenne macro"), c(as.character(fin$positifs), "—"),
+                  apply(tab, 2, fmt), check.names = FALSE)
+knitr::kable(tab, row.names = FALSE, align = c("l", rep("r", 5)),
+             col.names = c("Catégorie", "Cas positifs", "Réseau II", "Réseau 12", "Ridge II", "Ridge 12"))
+```
+
+### Deux comparaisons pour l’hypertrophie
+
+**Apport des dérivations.** Au sein du réseau, le passage de la dérivation II aux douze dérivations augmente l’AP de **`r fmt(ic$difference_AP[1])`** (IC à 95 % de `r fmt(ic$bas_95[1])` à `r fmt(ic$haut_95[1])`). Le gain observé en validation se retrouve chez les patients du test.
+
+**Apport du modèle.** À douze dérivations, l’écart entre le réseau et la ridge est de **`r fmt(ic$difference_AP[2])`** (IC à 95 % de `r fmt(ic$bas_95[2])` à `r fmt(ic$haut_95[2])`). Les données restent compatibles avec un léger avantage de la ridge comme avec un avantage du réseau.
+
+![Différences de précision moyenne pour l’hypertrophie. Chaque segment représente un intervalle bootstrap apparié à 95 %.](resultats/test_final/hypertrophie_test_final.png){fig-alt="L’intervalle du gain des douze dérivations est entièrement positif. Celui de la différence entre réseau et ridge à douze dérivations traverse zéro."}
+
+Les intervalles sont calculés sur 2 000 rééchantillonnages de patients avec remise. À chaque tirage, les quatre configurations sont comparées sur les mêmes personnes. Ces intervalles ponctuels décrivent l’incertitude liée aux patients du test, pour les modèles entraînés.
+
+## Portée et reproductibilité
+
+Le résultat le plus solide pour l’hypertrophie concerne l’information apportée par les dérivations supplémentaires. Le modèle ridge exploite lui aussi cette information avec des mesures simples. L’étude évalue le classement par rapport aux annotations de PTB-XL. Elle laisse ouvertes la calibration des probabilités, la performance à un seuil clinique donné et la généralisation à une autre population.
+
+Le rendu Quarto lit les tableaux et les figures enregistrés par les scripts R. Le dépôt contient le protocole fixé avant le test (`protocole-test-final.md`), le calcul des contrastes (`scripts/resumer_test_final.R`) et les fichiers agrégés dans `resultats/test_final/`. Depuis la racine du dépôt, la commande `quarto render rapport-ecg.qmd` régénère ce document.

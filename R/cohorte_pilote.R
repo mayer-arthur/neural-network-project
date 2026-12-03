@@ -40,3 +40,17 @@ if (taille > 500L) {
   ordres <- replicate(12, sample.int(length(entr)), simplify = FALSE)
 }
 dossier_resultats <- if (taille == 500L) "resultats" else file.path("resultats", paste0("n", taille))
+
+test_final <- "--test-final" %in% commandArgs(trailingOnly = TRUE)
+if (test_final) {
+  stopifnot(replication, taille == 8000L)
+  ids_test <- which(meta$strat_fold == 10 & rowSums(Y) > 0)
+  groupes_test <- split(ids_test, meta$patient_id[ids_test])
+  set.seed(2034)
+  val <- unname(vapply(groupes_test, function(g) g[sample.int(length(g), 1)], integer(1)))
+  stopifnot(!anyDuplicated(meta$patient_id[val]), all(meta$strat_fold[val] == 10),
+            !any(meta$patient_id[val] %in% meta$patient_id[meta$strat_fold != 10]),
+            !any(meta$patient_id[entr] %in% meta$patient_id[val]))
+  dossier_resultats <- file.path("resultats", "test_final")
+  dir.create(dossier_resultats, recursive = TRUE, showWarnings = FALSE)
+}

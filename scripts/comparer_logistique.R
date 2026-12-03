@@ -48,26 +48,31 @@ predire <- function(colonnes) {
 }
 ii <- predire(selection_ii)
 douze <- predire(rep(TRUE, ncol(features)))
-ap <- function(score, ids) {
-  vapply(seq_along(classes), function(j) precision_moyenne(verite[ids, j], score[ids, j]), numeric(1))
+if (test_final) {
+  saveRDS(list(ecg = meta$ecg_id[val], patients = meta$patient_id[val], verite = verite,
+               ii = ii, douze = douze), file.path(dossier_resultats, "ridge.rds"))
+} else {
+  ap <- function(score, ids) {
+    vapply(seq_along(classes), function(j) precision_moyenne(verite[ids, j], score[ids, j]), numeric(1))
+  }
+  tous <- seq_along(val)
+  ap_ii <- ap(ii, tous)
+  ap_douze <- ap(douze, tous)
+  set.seed(2031)
+  boot <- replicate(1000, {
+    tirage <- sample.int(length(val), replace = TRUE)
+    ap(douze, tirage) - ap(ii, tirage)
+  })
+  ic <- t(apply(boot, 1, quantile, c(.025, .975)))
+  cnn <- read.csv(file.path(dossier_resultats, "replication_par_graine.csv"))
+  stopifnot(nrow(cnn) == 15L, setequal(cnn$graine, 2027:2029), !anyDuplicated(cnn[c("graine","classe")]),
+            all(cnn$positifs == colSums(verite)[cnn$classe]), all(is.finite(boot)))
+  moy <- aggregate(cbind(II, douze) ~ classe, cnn, mean)
+  moy <- moy[match(classes, moy$classe), ]
+  res <- data.frame(classe = classes, positifs = colSums(verite), ridge_II = ap_ii,
+                    ridge_12 = ap_douze, gain_ridge = ap_douze - ap_ii,
+                    bas = ic[, 1], haut = ic[, 2], cnn_II = moy$II, cnn_12 = moy$douze)
+  print(res, row.names = FALSE, digits = 4)
+  print(colMeans(res[c("ridge_II", "ridge_12", "cnn_II", "cnn_12")]))
+  write.csv(res, file.path(dossier_resultats, "comparaison_logistique.csv"), row.names = FALSE)
 }
-tous <- seq_along(val)
-ap_ii <- ap(ii, tous)
-ap_douze <- ap(douze, tous)
-set.seed(2031)
-boot <- replicate(1000, {
-  tirage <- sample.int(length(val), replace = TRUE)
-  ap(douze, tirage) - ap(ii, tirage)
-})
-ic <- t(apply(boot, 1, quantile, c(.025, .975)))
-cnn <- read.csv(file.path(dossier_resultats, "replication_par_graine.csv"))
-stopifnot(nrow(cnn) == 15L, setequal(cnn$graine, 2027:2029), !anyDuplicated(cnn[c("graine","classe")]),
-          all(cnn$positifs == colSums(verite)[cnn$classe]), all(is.finite(boot)))
-moy <- aggregate(cbind(II, douze) ~ classe, cnn, mean)
-moy <- moy[match(classes, moy$classe), ]
-res <- data.frame(classe = classes, positifs = colSums(verite), ridge_II = ap_ii,
-                  ridge_12 = ap_douze, gain_ridge = ap_douze - ap_ii,
-                  bas = ic[, 1], haut = ic[, 2], cnn_II = moy$II, cnn_12 = moy$douze)
-print(res, row.names = FALSE, digits = 4)
-print(colMeans(res[c("ridge_II", "ridge_12", "cnn_II", "cnn_12")]))
-write.csv(res, file.path(dossier_resultats, "comparaison_logistique.csv"), row.names = FALSE)

@@ -57,7 +57,7 @@ source("R/precision_moyenne.R")
 evaluer <- function(scores) {
   vapply(seq_along(classes), function(j) precision_moyenne(verite[, j], scores[, j]), numeric(1))
 }
-cat("Moteur", device, "-", length(entr), "patients en apprentissage,", length(val), "en validation.\n")
+cat("Moteur", device, "-", length(entr), "patients en apprentissage,", length(val), if (test_final) "en test final.\n" else "en validation.\n")
 stabilite <- "--stabilite" %in% commandArgs(trailingOnly = TRUE)
 graines <- if (stabilite || replication) c(2027L, 2028L, 2029L) else 2027L
 
@@ -83,7 +83,12 @@ if (stabilite && !replication) {
   write.csv(resultats, file.path(dossier_resultats, "stabilite_initialisations.csv"), row.names = FALSE)
 }
 
-if (replication) {
+if (test_final) {
+  saveRDS(list(ecg = meta$ecg_id[val], patients = meta$patient_id[val], verite = verite,
+               scores = predictions, graines = graines), file.path(dossier_resultats, "reseau.rds"))
+  write.csv(resultats, file.path(dossier_resultats, "reseau_par_graine.csv"), row.names = FALSE)
+}
+if (replication && !test_final) {
   # Une ligne par patient. Chaque tirage est commun aux deux reseaux et aux trois graines.
   gain_moyen <- function(ids) {
     differences <- vapply(predictions, function(pred) {
