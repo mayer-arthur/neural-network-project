@@ -1,0 +1,23 @@
+---
+lang: fr
+pagetitle: "Galerie"
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#f7f6ef">
+        <link rel="icon" href="../assets/atlas.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="../assets/css/atlas.css">
+        <link rel="stylesheet" href="../assets/css/laboratoire.css">
+        <script defer src="../assets/js/interface.js"></script>
+        <script type="module" src="../assets/js/laboratoire.js"></script>
+---
+
+```{=html}
+<div id="atlas-header" data-page="gallery"></div>
+<div class="shell inner">
+<div class="page-head"><p class="overline"><i></i> VALIDATION · PLI 9</p><h1>Quand le réseau se trompe</h1><p class="deck">Examinez des désaccords entre le réseau à douze dérivations et les annotations de validation au seuil de 0,50. La sélection privilégie les erreurs les plus marquées disponibles par catégorie et un exemple partiellement reconnu.</p></div>
+<div id="experience" class="experiment" aria-busy="true">Chargement…</div>
+</div>
+<div id="atlas-footer"></div>
+```

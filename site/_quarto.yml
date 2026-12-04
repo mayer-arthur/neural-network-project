@@ -10,6 +10,14 @@ project:
     - en/signal.qmd
     - en/network.qmd
     - en/results.qmd
+    - fr/contexte.qmd
+    - fr/atelier.qmd
+    - fr/seuils.qmd
+    - fr/galerie.qmd
+    - en/context.qmd
+    - en/workshop.qmd
+    - en/thresholds.qmd
+    - en/gallery.qmd
   resources:
     - assets/
     - donnees/

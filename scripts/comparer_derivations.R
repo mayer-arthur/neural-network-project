@@ -31,7 +31,7 @@ stopifnot(all(colSums(verite) > 0), all(colSums(verite) < nrow(verite)))
 
 # Les deux modeles voient exactement les memes lots dans le meme ordre.
 
-entrainer <- function(leads, graine) {
+entrainer <- function(leads, graine, garder = FALSE) {
   torch_manual_seed(graine)
   xx <- x[, leads, , drop = FALSE]
   vv <- v[, leads, , drop = FALSE]
@@ -50,9 +50,19 @@ entrainer <- function(leads, graine) {
     }
   }
   reseau$eval()
+  if (garder) return(reseau)
   with_no_grad(as_array(reseau(vv)$cpu()))
 }
 
+if ("--laboratoire" %in% commandArgs(trailingOnly = TRUE)) {
+  stopifnot(replication, taille == 8000L, !test_final)
+  source("R/exporter_laboratoire.R")
+  voies <- list(ii = match("II", derivations), douze = seq_along(derivations))
+  modeles <- lapply(voies, entrainer, graine = 2027L, garder = TRUE)
+  entrees <- lapply(voies, function(d) v[, d, , drop = FALSE])
+  exporter_laboratoire(modeles, entrees, verite, val, meta, classes)
+  quit(save = "no", status = 0L)
+}
 source("R/precision_moyenne.R")
 evaluer <- function(scores) {
   vapply(seq_along(classes), function(j) precision_moyenne(verite[, j], scores[, j]), numeric(1))

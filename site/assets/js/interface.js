@@ -11,17 +11,25 @@
       signal: "fr/signal.html",
       network: "fr/reseau.html",
       results: "fr/resultats.html",
+      context: "fr/contexte.html",
+      lab: "fr/atelier.html",
+      thresholds: "fr/seuils.html",
+      gallery: "fr/galerie.html",
     },
     en: {
       home: "en/index.html",
       signal: "en/signal.html",
       network: "en/network.html",
       results: "en/results.html",
+      context: "en/context.html",
+      lab: "en/workshop.html",
+      thresholds: "en/thresholds.html",
+      gallery: "en/gallery.html",
     },
   };
   const labels = fr
-    ? ["Vue d’ensemble", "Signal", "Réseau", "Résultats"]
-    : ["Overview", "Signal", "Network", "Results"];
+    ? ["Vue d’ensemble", "Signal", "Réseau", "Résultats", "Contexte", "Atelier", "Seuils", "Galerie"]
+    : ["Overview", "Signal", "Network", "Results", "Context", "Workshop", "Thresholds", "Gallery"];
   const url = (path) => new URL(path, base).href;
   const anchor = (key, i) =>
     '<a href="' +

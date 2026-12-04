@@ -1,0 +1,28 @@
+---
+lang: en
+pagetitle: "Context"
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#f7f6ef">
+        <link rel="icon" href="../assets/atlas.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="../assets/css/atlas.css">
+        <link rel="stylesheet" href="../assets/css/laboratoire.css">
+        <script defer src="../assets/js/interface.js"></script>
+---
+
+```{=html}
+<div id="atlas-header" data-page="context"></div>
+<div class="shell inner">
+<div class="page-head"><p class="overline"><i></i> PTB-XL · ATLAS ECG</p><h1>Understanding the experiment</h1><p class="deck">From heartbeat to score, learn how to read a trace, follow the network and interpret its errors.</p></div>
+<section class="notes"><h2>Why twelve views of the heart?</h2><div><p>An electrocardiogram (ECG) records the heart’s electrical activity. Each lead measures a voltage difference along a particular axis. The same beat can produce a tall peak in lead II and a small one in V1. This experiment asks how much a model gains from seeing all twelve leads together.</p><p><a class="textlink" href="signal.html">Inspect two leads →</a></p></div></section>
+<section class="notes"><h2>Where do the examples come from?</h2><div><p>PTB-XL v1.0.3 contains 21,799 clinical ECGs from 18,869 patients. We use ten seconds at 100 samples per second, giving 1,000 values per lead. Reference annotations come from the dataset’s ECG reports. <a href="https://physionet.org/content/ptb-xl/1.0.3/">Wagner et al. · PhysioNet</a></p></div></section>
+<section class="notes"><h2>What is the prediction target?</h2><div><p>Five categories group the diagnostic annotations. NORM denotes a normal ECG, MI a myocardial infarction annotation, STTC an ST-segment or T-wave change, CD a conduction disturbance and HYP hypertrophy. One ECG may carry several annotations. The network therefore produces five separate scores, several of which can be high at once.</p></div></section>
+<section class="notes"><h2>How does the network learn?</h2><div><p>Two networks train on the same patients in the same order. One receives lead II, the other all twelve leads. Each signal is scaled using training-set statistics. Filters slide along the trace, their responses are pooled, and the network computes five scores. Over twelve epochs it adjusts its weights to bring those scores closer to the annotations.</p><p><a class="textlink" href="network.html">Explore the layer map →</a></p></div></section>
+<section class="notes"><h2>Who is in the evaluation?</h2><div><p>Folds 1–8 supply 8,000 patients for final training. Fold 9 supports development. After the 250 pilot patients, another 1,667 patients form the workshop validation set. Fold 10 contains the 1,877 final test patients. Each patient contributes one eligible ECG and the patient groups are separate.</p></div></section>
+<section class="notes"><h2>How should I read the results?</h2><div><p>A high score ranks an ECG higher for one category. Average precision (AP) summarizes ranking performance. At a chosen threshold, sensitivity is the fraction of positive annotations detected. Precision is the fraction of positive predictions that match an annotation. The Results page also compares the network with ridge regression using predefined signal features.</p></div></section>
+<section class="notes"><h2>How far do these findings extend?</h2><div><p>The workshops show one initialization and cases selected for inspection. Use the full validation counts to assess error frequency. Final test results summarize three network initializations. The scores have not been calibrated as individual risks, and clinical performance at other sites remains to be assessed.</p><p><a class="textlink" href="workshop.html">Follow an ECG through the network →</a></p></div></section>
+</div>
+<div id="atlas-footer"></div>
+```

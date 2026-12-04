@@ -673,40 +673,6 @@ h2 {
   .shell {
     width: 90%;
   }
-  .top {
-    position: relative;
-  }
-  .top .locale {
-    margin-left: auto;
-  }
-  .top nav {
-    display: none;
-  }
-  .top nav.open {
-    display: flex;
-    position: absolute;
-    z-index: 10;
-    top: 60px;
-    width: 100%;
-    padding: 16px;
-    box-sizing: border-box;
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .top nav a[aria-current="page"]::after {
-    width: 28px;
-  }
-  .menu-btn {
-    display: block;
-    border: 1px solid var(--rule);
-    border-radius: 18px;
-    padding: 5px 10px;
-    font-weight: 600;
-    font-size: 13px;
-  }
   .hero {
     grid-template-columns: 1fr;
     padding-block: 36px 28px;
@@ -781,5 +747,42 @@ h2 {
 @media (max-width: 680px) {
   .scope-svg text {
     font-size: 17px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .top {
+    position: relative;
+  }
+  .top .locale {
+    margin-left: auto;
+  }
+  .top nav {
+    display: none;
+  }
+  .top nav.open {
+    display: flex;
+    position: absolute;
+    z-index: 10;
+    top: 60px;
+    width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .top nav a[aria-current="page"]::after {
+    width: 28px;
+  }
+  .menu-btn {
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 5px 10px;
+    font-weight: 600;
+    font-size: 13px;
   }
 }

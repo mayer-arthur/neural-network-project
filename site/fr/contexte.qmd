@@ -1,0 +1,28 @@
+---
+lang: fr
+pagetitle: "Contexte"
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#f7f6ef">
+        <link rel="icon" href="../assets/atlas.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="../assets/css/atlas.css">
+        <link rel="stylesheet" href="../assets/css/laboratoire.css">
+        <script defer src="../assets/js/interface.js"></script>
+---
+
+```{=html}
+<div id="atlas-header" data-page="context"></div>
+<div class="shell inner">
+<div class="page-head"><p class="overline"><i></i> PTB-XL · ATLAS ECG</p><h1>Comprendre l’expérience</h1><p class="deck">Du battement au score, voici les repères pour lire un tracé, suivre le réseau et interpréter ses erreurs.</p></div>
+<section class="notes"><h2>Pourquoi douze vues du cœur ?</h2><div><p>Un électrocardiogramme (ECG) enregistre l’activité électrique du cœur. Une dérivation mesure une différence de potentiel selon un axe particulier. Sur un même battement, le pic peut donc être haut en II et presque invisible en V1. L’expérience demande ce qu’un modèle gagne en voyant les douze dérivations simultanément.</p><p><a class="textlink" href="signal.html">Observer deux dérivations →</a></p></div></section>
+<section class="notes"><h2>D’où viennent les exemples ?</h2><div><p>PTB-XL v1.0.3 contient 21 799 ECG cliniques de 18 869 patients. Nous utilisons dix secondes à 100 mesures par seconde, soit 1 000 valeurs par dérivation. Les annotations de référence viennent des comptes rendus du jeu de données. <a href="https://physionet.org/content/ptb-xl/1.0.3/">Wagner et al. · PhysioNet</a></p></div></section>
+<section class="notes"><h2>Que veut-on prédire ?</h2><div><p>Cinq catégories regroupent les annotations diagnostiques. NORM désigne un ECG normal, MI un tracé annoté pour un infarctus du myocarde, STTC des modifications du segment ST ou de l’onde T, CD un trouble de conduction et HYP une hypertrophie. Un ECG peut porter plusieurs annotations. Le réseau produit donc cinq scores indépendants qui peuvent être élevés en même temps.</p></div></section>
+<section class="notes"><h2>Comment le réseau apprend-il ?</h2><div><p>Deux réseaux apprennent sur les mêmes patients et dans le même ordre. L’un reçoit uniquement II, l’autre reçoit douze dérivations. Les signaux sont centrés et réduits avec les statistiques d’entraînement. À chaque passage, des filtres glissent sur le tracé, puis le réseau regroupe leurs réponses et calcule cinq scores. Pendant douze époques, il ajuste ses poids pour rapprocher ces scores des annotations.</p><p><a class="textlink" href="reseau.html">Parcourir la carte des couches →</a></p></div></section>
+<section class="notes"><h2>Qui sert à l’évaluation ?</h2><div><p>Les plis 1 à 8 fournissent 8 000 patients pour l’entraînement final. Le pli 9 sert au développement. Après les 250 patients du pilote, 1 667 autres patients alimentent les ateliers de validation. Le pli 10 contient les 1 877 patients du test final. Un seul ECG admissible est retenu par patient et les groupes de patients sont distincts.</p></div></section>
+<section class="notes"><h2>Comment lire les résultats ?</h2><div><p>Un score élevé place un ECG plus haut dans le classement pour une catégorie. La précision moyenne (AP) résume la qualité du classement. La sensibilité compte la part des annotations positives retrouvées à un seuil donné. La précision compte la part des prédictions positives qui correspondent à une annotation. La page Résultats compare aussi le réseau à une régression ridge, qui utilise des caractéristiques calculées à l’avance.</p></div></section>
+<section class="notes"><h2>Jusqu’où vont ces conclusions ?</h2><div><p>Les ateliers présentent une initialisation et des erreurs choisies pour être examinées. Pour juger la fréquence des erreurs, utilisez les effectifs sur toute la validation. Le test final résume trois initialisations du réseau. Les scores ne sont pas calibrés comme des risques individuels, et la performance clinique dans un autre établissement reste à évaluer.</p><p><a class="textlink" href="atelier.html">Suivre un ECG dans le réseau →</a></p></div></section>
+</div>
+<div id="atlas-footer"></div>
+```

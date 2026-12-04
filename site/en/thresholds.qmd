@@ -1,0 +1,23 @@
+---
+lang: en
+pagetitle: "Thresholds"
+format:
+  html:
+    include-in-header:
+      text: |
+        <meta name="theme-color" content="#f7f6ef">
+        <link rel="icon" href="../assets/atlas.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="../assets/css/atlas.css">
+        <link rel="stylesheet" href="../assets/css/laboratoire.css">
+        <script defer src="../assets/js/interface.js"></script>
+        <script type="module" src="../assets/js/laboratoire.js"></script>
+---
+
+```{=html}
+<div id="atlas-header" data-page="thresholds"></div>
+<div class="shell inner">
+<div class="page-head"><p class="overline"><i></i> VALIDATION · FOLD 9</p><h1>The threshold laboratory</h1><p class="deck">Across 1,667 validation patients, what trade-off would you make between detected cases and false alarms?</p></div>
+<div id="experience" class="experiment" aria-busy="true">Loading…</div>
+</div>
+<div id="atlas-footer"></div>
+```

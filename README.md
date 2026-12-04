@@ -81,3 +81,14 @@ foreach ($n in 500, 2000, 8000) {
 Les [scores par catégorie](resultats/courbe_apprentissage.csv) et la [courbe à douze dérivations](resultats/courbe_apprentissage.png) rassemblent les trois tailles.
 
 Source : [Wagner et coll., PTB-XL v1.0.3, PhysioNet](https://doi.org/10.13026/kfzx-aw45).
+
+## Ateliers du site
+
+Les pages de contexte, de comparaison par ECG, de seuils et de galerie existent en français et en anglais. Depuis la racine, la commande suivante reproduit les deux entraînements de la graine 2027 et exporte leurs activations et les effectifs par seuil pour les 1 667 patients de validation.
+
+```sh
+Rscript scripts/comparer_derivations.R --replication --patients=8000 --laboratoire
+quarto render site
+```
+
+La fonction d’export se trouve dans `R/exporter_laboratoire.R`. Les pages chargent le résumé `site/donnees/laboratoire.json`, puis uniquement le fichier de l’ECG ouvert dans `site/donnees/cas/`. Les résultats du test final suivent le protocole dans `rapports/`.
