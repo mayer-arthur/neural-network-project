@@ -49,14 +49,38 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="atlas-header" data-page="context"></div>
 <div class="shell inner">
-<div class="page-head"><p class="overline"><i></i> PTB-XL · ATLAS ECG</p><h1>Understanding the experiment</h1><p class="deck">From heartbeat to score, learn how to read a trace, follow the network and interpret its errors.</p></div>
-<section class="notes"><h2>Why twelve views of the heart?</h2><div><p>An electrocardiogram (ECG) records the heart’s electrical activity. Each lead measures a voltage difference along a particular axis. The same beat can produce a tall peak in lead II and a small one in V1. This experiment asks how much a model gains from seeing all twelve leads together.</p><p><a class="textlink" href="signal.html">Inspect two leads →</a></p></div></section>
-<section class="notes"><h2>Where do the examples come from?</h2><div><p>PTB-XL v1.0.3 contains 21,799 clinical ECGs from 18,869 patients. We use ten seconds at 100 samples per second, giving 1,000 values per lead. Reference annotations come from the dataset’s ECG reports. <a href="https://physionet.org/content/ptb-xl/1.0.3/">Wagner et al. · PhysioNet</a></p></div></section>
-<section class="notes"><h2>What is the prediction target?</h2><div><p>Five categories group the diagnostic annotations. NORM denotes a normal ECG, MI a myocardial infarction annotation, STTC an ST-segment or T-wave change, CD a conduction disturbance and HYP hypertrophy. One ECG may carry several annotations. The network therefore produces five separate scores, several of which can be high at once.</p></div></section>
-<section class="notes"><h2>How does the network learn?</h2><div><p>Two networks train on the same patients in the same order. One receives lead II, the other all twelve leads. Each signal is scaled using training-set statistics. Filters slide along the trace, their responses are pooled, and the network computes five scores. Over twelve epochs it adjusts its weights to bring those scores closer to the annotations.</p><p><a class="textlink" href="network.html">Explore the layer map →</a></p></div></section>
-<section class="notes"><h2>Who is in the evaluation?</h2><div><p>Folds 1–8 supply 8,000 patients for final training. Fold 9 supports development. After the 250 pilot patients, another 1,667 patients form the workshop validation set. Fold 10 contains the 1,877 final test patients. Each patient contributes one eligible ECG and the patient groups are separate.</p></div></section>
-<section class="notes"><h2>How should I read the results?</h2><div><p>A high score ranks an ECG higher for one category. Average precision (AP) summarizes ranking performance. At a chosen threshold, sensitivity is the fraction of positive annotations detected. Precision is the fraction of positive predictions that match an annotation. The Results page also compares the network with ridge regression using predefined signal features.</p></div></section>
-<section class="notes"><h2>How far do these findings extend?</h2><div><p>The workshops show one initialization and cases selected for inspection. Use the full validation counts to assess error frequency. Final test results summarize three network initializations. The scores have not been calibrated as individual risks, and clinical performance at other sites remains to be assessed.</p><p><a class="textlink" href="workshop.html">Follow an ECG through the network →</a></p></div></section>
+<div class="page-head"><p class="overline"><i></i> PTB-XL · ATLAS ECG</p><h1>Understanding the experiment</h1><p class="deck">What do we gain from recording twelve views of the heart? Follow the data from the first voltage samples to the results on new patients.</p></div>
+<section class="notes"><h2>What are we trying to find out?</h2><div>
+<p>If two networks learn from the same patients, does the one that sees the heart from twelve angles rank ECGs better than one that sees only lead II? Before the final test, we chose hypertrophy (HYP) as the main category of interest. We also asked whether, given the same twelve leads, the network outperforms ridge regression using simple measurements of the trace.</p>
+</div></section>
+<section class="notes"><h2>What does one ECG look like in our files?</h2><div>
+<p>PTB-XL v1.0.3 is a public collection of 21,799 electrocardiograms from 18,869 patients. An ECG records changes in voltage at the body surface produced by the heart’s electrical activity. Each lead provides a measurement along a particular axis. All twelve leads observe the same ten seconds.</p>
+<p>Take ECG 1, the recording in the signal explorer. The .dat file contains digitized measurements. Its .hea header gives the lead order and the conversion to millivolts (mV). The 100 Hz version has one sample every 0.01 seconds. Lead II starts at −0.055, −0.051, −0.044 and −0.038 mV. Joining its 1,000 samples produces the lead II trace. The whole recording is a 12 × 1,000 array of numbers.</p>
+<p><a href="signal.html">Explore ECG 1</a> · <a href="https://physionet.org/content/ptb-xl/1.0.3/">PTB-XL · PhysioNet</a></p>
+</div></section>
+<section class="notes"><h2>Where does the training target come from?</h2><div>
+<p>The ptbxl_database.csv file connects each trace to an ECG identifier, a patient, a data fold and report codes. The scp_statements.csv dictionary maps diagnostic codes to five broad categories. In this project, NORM denotes a normal ECG annotation, MI myocardial infarction, STTC an ST-segment or T-wave change, CD a conduction disturbance and HYP hypertrophy.</p>
+<p>In that order, ECG 1 has the target [1, 0, 0, 0, 0]. ECG 45 has [0, 0, 0, 1, 1] because its report contains both CD and HYP. A 1 means the category appears among the retained annotations. A 0 means it is absent from those annotations. We keep recordings with at least one of these five labels.</p>
+</div></section>
+<section class="notes"><h2>Why split patients into three groups?</h2><div>
+<p>We use one eligible ECG per patient. In folds 1–8, training sets grow from 500 to 2,000 to 8,000 patients to see how the models change with more examples. In fold 9, 250 patients are used for the pilot and a further 1,667 for validation. These are the patients behind the threshold laboratory and the gallery.</p>
+<p>We then fix the protocol and open fold 10 for the final test on 1,877 other patients. Separating people keeps the model from being evaluated on another recording from someone it already saw during training.</p>
+</div></section>
+<section class="notes"><h2>How does the trace become five scores?</h2><div>
+<p>We scale each lead using its training mean and standard deviation. In the convolutional neural network (CNN), filters slide over short segments of the signal. Later layers combine their responses and summarize them over time. The network outputs one score per category. Over twelve passes through the training data, it adjusts its weights by comparing its outputs with the annotations. Several scores can be high for the same ECG.</p>
+<p>We train the lead II and twelve-lead networks separately with the same patients and batch order. As a benchmark, ridge regression receives eleven measurements per lead, including minimum amplitude, variability and energy in frequency bands.</p>
+<p><a href="workshop.html">Follow a real ECG through the network layers</a></p>
+</div></section>
+<section class="notes"><h2>What counts as a good prediction here?</h2><div>
+<p>For HYP, imagine sorting all 1,877 test ECGs from highest to lowest score. Of these, 233 carry a HYP annotation. A good ranking puts them near the top. Average precision (AP) summarizes precision as we move down the list and recover more annotated cases. An AP of 1 means a perfect ranking.</p>
+<p>Choosing a threshold answers another question. How many alerts do we trigger and how many cases do we miss? You can move that threshold on the validation set. Final test comparisons use AP across the ranking and, for the networks, average the APs from three initializations.</p>
+<p><a href="thresholds.html">Try the threshold laboratory</a></p>
+</div></section>
+<section class="notes"><h2>What did we observe?</h2><div>
+<p>For hypertrophy, network AP rose <strong>from 0.358 with lead II to 0.619 with twelve leads</strong>. The gain was 0.261 AP points, with a 95% confidence interval from 0.209 to 0.311. The twelve views helped the network rank HYP-annotated ECGs higher in this cohort. Observed AP also increased for the other four categories, which were descriptive comparisons.</p>
+<p>With twelve leads, ridge already reached 0.598 AP for HYP. The network led by 0.021, with an interval from −0.024 to 0.063. The results remain compatible with a small advantage for either model. In this experiment, the clearest benefit for HYP came from adding leads. Replication at another site remains an open question. Scores were evaluated against PTB-XL annotations; interpreting them as individual risks would require a calibration study.</p>
+<p><a href="results.html">See results for all five categories</a></p>
+</div></section>
 </div>
 <div id="atlas-footer"></div>
 
